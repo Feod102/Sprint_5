@@ -2,7 +2,6 @@ from selenium import webdriver
 from src.data import UserData
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
 from locators.registration_page_locators import RegistrationPageLocators
 
 class TestCreateAd:
@@ -25,8 +24,7 @@ class TestCreateAd:
     
 
     def test_create_authorized(self, driver):
-        """7.Создание объявления авторизованным пользователем"""
-
+    
         driver.get(RegistrationPageLocators.main_page_url)
 
         #  Нажать кнопку «Вход и регистрация».
