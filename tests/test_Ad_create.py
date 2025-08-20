@@ -7,23 +7,22 @@ from locators.registration_page_locators import RegistrationPageLocators
 
 class TestCreateAd:
     def test_create_ad_unauthorized(self, driver):
-    # Инициализация драйвера (например, Chrome)
+
         driver = webdriver.Chrome()
     
-    # Открытие стартовой страницы
-        driver.get(RegistrationPageLocators.main_page_url)  # Замените на URL вашего приложения
+        # Открытие стартовой страницы
+        driver.get(RegistrationPageLocators.main_page_url)  
     
-    # Нажать кнопку "Разместить объявление"
+        # Нажать кнопку "Разместить объявление"
         btn_post_ad = WebDriverWait(driver, 10).until(
         EC.element_to_be_clickable(RegistrationPageLocators.POST_AN_AD_BUTTON))
         btn_post_ad.click()
     
-    # Проверка отображения модального окна с сообщением
+        # Проверка отображения модального окна с сообщением
         modal_header = WebDriverWait(driver, 10).until(
         EC.presence_of_element_located(RegistrationPageLocators.MODAL_WINDOW_WITH_MESSAGE))
         assert "Чтобы разместить объявление, авторизуйтесь" in modal_header.text
     
-  
 
     def test_create_authorized(self, driver):
         """7.Создание объявления авторизованным пользователем"""
@@ -44,29 +43,29 @@ class TestCreateAd:
 
         # 3. Нажать кнопку «Разместить объявление».
         btn_post_ad = WebDriverWait(driver, 10).until(
-        EC.element_to_be_clickable(locators.POST_AN_AD_BUTTON))
+        EC.element_to_be_clickable(RegistrationPageLocators.POST_AN_AD_BUTTON))
         btn_post_ad.click()
 
         # 4. Заполнить все поля формы: «Название», «Описание товара», «Стоимость» — стоимость должна быть указана в числовом формате.
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(locators.PRODUCT_NAME)).send_keys(UserData.name_product)
-        driver.find_element(*locators.PRODUCT_DESCRIPTION).send_keys(UserData.description)
-        driver.find_element(*locators.PRODUCT_PRICE).send_keys(UserData.price)
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.PRODUCT_NAME)).send_keys(UserData.name_product)
+        driver.find_element(*RegistrationPageLocators.PRODUCT_DESCRIPTION).send_keys(UserData.description)
+        driver.find_element(*RegistrationPageLocators.PRODUCT_PRICE).send_keys(UserData.price)
 
         # 5. Выбрать из Dropdown «Категорию» и «Город».
-        driver.find_element(*locators.DROPDOWN_CATEGORIES).click()
-        driver.find_element(*locators.SELECT_CATEGORY).click()
-        driver.find_element(*locators.DROPDOWN_CITY).click()
-        driver.find_element(*locators.SELECT_CITY).click()
+        driver.find_element(*RegistrationPageLocators.DROPDOWN_CATEGORIES).click()
+        driver.find_element(*RegistrationPageLocators.SELECT_CATEGORY).click()
+        driver.find_element(*RegistrationPageLocators.DROPDOWN_CITY).click()
+        driver.find_element(*RegistrationPageLocators.SELECT_CITY).click()
 
         # 6. Выбрать RabioButton «Состояние товара».
-        driver.find_element(*locators.PRODUCT_STATUS_USED).click()
+        driver.find_element(*RegistrationPageLocators.PRODUCT_STATUS_USED).click()
 
         # 7. Нажать кнопку «Опубликовать».
-        driver.find_element(*locators.PUBLISH_BUTTON).click()
+        driver.find_element(*RegistrationPageLocators.PUBLISH_BUTTON).click()
 
         # 8. Скролл вверх и переход в профиль пользователя.
-        driver.execute_script("window.scrollTo(0, 0);", locators.USER_AVATAR)
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(locators.USER_AVATAR)).click
-        driver.execute_script("window.scrollTo(0, 0);", locators.bmw_ad)
+        driver.execute_script("window.scrollTo(0, 0);", RegistrationPageLocators.USER_AVATAR)
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.USER_AVATAR)).click
+        driver.execute_script("window.scrollTo(0, 0);", RegistrationPageLocators.bmw_ad)
         
-        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(locators.bmw_ad)).text == UserData.name_product
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.bmw_ad)).text == UserData.name_product

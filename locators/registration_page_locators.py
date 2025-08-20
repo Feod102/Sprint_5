@@ -32,7 +32,7 @@ class RegistrationPageLocators:
 
     USER_NAME = By.XPATH, "//h3[@class='profileText name']" #имя пользователя
 
-    LOGUT_BUTTON = By.XPATH, "//button[text()='Выйти']" # кнопка выйти
+    LOGUT_BUTTON = By.XPATH, "//button[text()='Выйти']" #кнопка выйти
 
     POST_AN_AD_BUTTON = By.XPATH, "//button[contains(text(),'Разместить объявление')]" #кнопку «Разместить объявление».
 
@@ -44,11 +44,11 @@ class RegistrationPageLocators:
 
     PRODUCT_PRICE = By.XPATH, "//input[@name='price']" # Стоимость
 
-    DROPDOWN_CITY = By.XPATH, "//div[@name='city']//button[contains(@class='dropDownMenu')]" # клик город
+    DROPDOWN_CITY = By.XPATH, "//div[@name='city']//button[contains(@class='dropDownMenu')]" #клик город
 
     SELECT_CITY = By.XPATH, "//span[text()='Москва']" #выбор города
 
-    DROPDOWN_CATEGORIES = By.XPATH, "//div[@name='category']//button[contains(@class='dropDownMenu')]" # клик категории
+    DROPDOWN_CATEGORIES = By.XPATH, "//div[@name='category']//button[contains(@class='dropDownMenu')]" #клик категории
 
     SELECT_CATEGORY = By.XPATH, "//span[text()='Авто']" #выбор категории
 
@@ -56,7 +56,7 @@ class RegistrationPageLocators:
 
     PUBLISH_BUTTON = By.XPATH, "//button[contains(text(),'Опубликовать')]" #кнопка «Опубликовать».
 
-    my_ads = By.XPATH, "//div[@class='profilePage_listningBlock__Fi6E5']" #  в блоке «Мои объявления» 
+    my_ads = By.XPATH, "//div[@class='profilePage_listningBlock__Fi6E5']" #в блоке «Мои объявления» 
 
     bmw_ad = By.XPATH, "//div[@alt='BMW']"
 
