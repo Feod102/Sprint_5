@@ -6,11 +6,9 @@ from locators.registration_page_locators import RegistrationPageLocators
 
 class TestLogin:
     def test_user_login(self, driver):
-        
-        driver = webdriver.Chrome()
     
         # Открытие стартовой страницы
-        driver.get(RegistrationPageLocators.main_page_url)  
+        driver.get(RegistrationPageLocators.MAIN_PAGE_URL)  
     
         # Нажать кнопку "Вход и регистрация"
         btn_login_registration = WebDriverWait(driver, 10).until(EC.element_to_be_clickable(RegistrationPageLocators.LOGIN_REGISTRATION_BUTTON))
@@ -28,7 +26,7 @@ class TestLogin:
         btn_login.click()
     
         # Проверка перехода на главную страницу
-        WebDriverWait(driver, 10).until(EC.url_contains(RegistrationPageLocators.main_page_url))
+        WebDriverWait(driver, 10).until(EC.url_contains(RegistrationPageLocators.MAIN_PAGE_URL))
     
         # Проверить отображение имени пользователя и аватара
         assert WebDriverWait(driver, 10).until(EC.presence_of_element_located(RegistrationPageLocators.USER_AVATAR)).is_displayed()

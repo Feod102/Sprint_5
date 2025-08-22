@@ -7,10 +7,8 @@ from locators.registration_page_locators import RegistrationPageLocators
 class TestCreateAd:
     def test_create_ad_unauthorized(self, driver):
 
-        driver = webdriver.Chrome()
-    
         # Открытие стартовой страницы
-        driver.get(RegistrationPageLocators.main_page_url)  
+        driver.get(RegistrationPageLocators.MAIN_PAGE_URL)  
     
         # Нажать кнопку "Разместить объявление"
         btn_post_ad = WebDriverWait(driver, 10).until(
@@ -25,7 +23,7 @@ class TestCreateAd:
 
     def test_create_authorized(self, driver):
     
-        driver.get(RegistrationPageLocators.main_page_url)
+        driver.get(RegistrationPageLocators.MAIN_PAGE_URL)
 
         #  Нажать кнопку «Вход и регистрация».
         btn_login_registration = WebDriverWait(driver, 10).until(EC.element_to_be_clickable(RegistrationPageLocators.LOGIN_REGISTRATION_BUTTON))
@@ -64,6 +62,6 @@ class TestCreateAd:
         # 8. Скролл вверх и переход в профиль пользователя.
         driver.execute_script("window.scrollTo(0, 0);", RegistrationPageLocators.USER_AVATAR)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.USER_AVATAR)).click
-        driver.execute_script("window.scrollTo(0, 0);", RegistrationPageLocators.bmw_ad)
+        driver.execute_script("window.scrollTo(0, 0);", RegistrationPageLocators.BMW_AD)
         
-        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.bmw_ad)).text == UserData.name_product
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.BMW_AD)).text == UserData.name_product

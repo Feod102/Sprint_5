@@ -56,8 +56,8 @@ class RegistrationPageLocators:
 
     PUBLISH_BUTTON = By.XPATH, "//button[contains(text(),'Опубликовать')]" #кнопка «Опубликовать».
 
-    my_ads = By.XPATH, "//div[@class='profilePage_listningBlock__Fi6E5']" #в блоке «Мои объявления» 
+    MY_ADS = By.XPATH, "//div[contains(@class='profilePage_listningBlock')]" #в блоке «Мои объявления» 
 
-    bmw_ad = By.XPATH, "//div[@alt='BMW']"
+    BMW_AD = By.XPATH, "//div[@alt='BMW']"
 
-    main_page_url = "https://qa-desk.stand.praktikum-services.ru/"
+    MAIN_PAGE_URL = "https://qa-desk.stand.praktikum-services.ru/"

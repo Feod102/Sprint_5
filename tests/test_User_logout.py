@@ -7,11 +7,9 @@ from locators.registration_page_locators import RegistrationPageLocators
 
 class TestLogout:
     def test_user_logout(self, driver):
-    
-        driver = webdriver.Chrome()
-    
+      
         # Открытие стартовой страницы и авторизация пользователя
-        driver.get(RegistrationPageLocators.main_page_url)  
+        driver.get(RegistrationPageLocators.MAIN_PAGE_URL)  
     
         # Авторизоваться под заранее созданным пользователем
         email_input = driver.find_element(*RegistrationPageLocators.EMAIL_FIELD)  
